@@ -1,0 +1,47 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+  <div class="container-fluid">
+
+    <a class="navbar-brand" routerLink="/dashboard">
+      Inventario
+    </a>
+
+    <div class="navbar-nav">
+
+      <a class="nav-link" routerLink="/dashboard">
+        Dashboard
+      </a>
+
+      <a class="nav-link" routerLink="/equipos">
+        Equipos
+      </a>
+
+      <a class="nav-link" routerLink="/categorias">
+        Categorías
+      </a>
+
+      <a class="nav-link" routerLink="/usuarios">
+        Usuarios
+      </a>
+
+      <a class="nav-link" routerLink="/prestamos">
+        Préstamos
+      </a>
+
+    </div>
+
+    <div class="ms-auto">
+
+      <button
+        class="btn btn-outline-light"
+        (click)="logout()">
+
+        Cerrar sesión
+
+      </button>
+
+    </div>
+
+  </div>
+
+</nav>

@@ -1,0 +1,108 @@
+<div class="container mt-4">
+
+  <h2 class="mb-4">Gestión de Categorías</h2>
+
+  <div class="card mb-4">
+
+    <div class="card-header">
+      {{ editando ? 'Editar Categoría' : 'Nueva Categoría' }}
+    </div>
+
+    <div class="card-body">
+
+      <form [formGroup]="form" (ngSubmit)="guardar()">
+
+        <div class="mb-3">
+          <label>Nombre</label>
+
+          <input
+            type="text"
+            class="form-control"
+            formControlName="nombre">
+        </div>
+
+        <div class="mb-3">
+          <label>Descripción</label>
+
+          <textarea
+            rows="3"
+            class="form-control"
+            formControlName="descripcion">
+          </textarea>
+
+        </div>
+
+        <button
+          class="btn btn-success me-2"
+          type="submit">
+
+          {{ editando ? 'Actualizar' : 'Guardar' }}
+
+        </button>
+
+        <button
+          *ngIf="editando"
+          class="btn btn-secondary"
+          type="button"
+          (click)="cancelar()">
+
+          Cancelar
+
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+
+      <tr>
+
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Acciones</th>
+
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let categoria of categorias">
+
+        <td>{{ categoria.id }}</td>
+        <td>{{ categoria.nombre }}</td>
+        <td>{{ categoria.descripcion }}</td>
+
+        <td>
+
+          <button
+            class="btn btn-warning btn-sm me-2"
+            (click)="editar(categoria)">
+
+            Editar
+
+          </button>
+
+          <button
+            class="btn btn-danger btn-sm"
+            (click)="eliminar(categoria.id)">
+
+            Eliminar
+
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

@@ -1,0 +1,91 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Rol {
+  ADMIN
+  USUARIO
+}
+
+enum EstadoEquipo {
+  DISPONIBLE
+  PRESTADO
+  MANTENIMIENTO
+}
+
+enum EstadoPrestamo {
+  PENDIENTE
+  APROBADO
+  RECHAZADO
+  DEVUELTO
+}
+
+model Usuario {
+  id          Int         @id @default(autoincrement())
+  nombre      String
+  apellido    String
+  correo      String      @unique
+  password    String
+  rol         Rol         @default(USUARIO)
+  activo      Boolean     @default(true)
+  prestamos   Prestamo[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model Categoria {
+  id          Int         @id @default(autoincrement())
+  nombre      String
+  descripcion String?
+  equipos     Equipo[]
+}
+
+model Equipo {
+  id            Int                 @id @default(autoincrement())
+  nombre        String
+  descripcion   String?
+  marca         String?
+  serial        String              @unique
+  cantidad      Int
+  disponibles   Int
+  estado        EstadoEquipo        @default(DISPONIBLE)
+
+  categoriaId   Int
+  categoria     Categoria           @relation(fields: [categoriaId], references: [id])
+
+  detalles      DetallePrestamo[]
+}
+
+model Prestamo {
+  id                Int                 @id @default(autoincrement())
+  fechaPrestamo     DateTime            @default(now())
+  fechaDevolucion   DateTime?
+  estado            EstadoPrestamo      @default(PENDIENTE)
+
+  usuarioId         Int
+  usuario           Usuario             @relation(fields: [usuarioId], references: [id])
+
+  detalles          DetallePrestamo[]
+}
+
+model DetallePrestamo {
+  id            Int        @id @default(autoincrement())
+
+  prestamoId    Int
+  prestamo      Prestamo   @relation(fields: [prestamoId], references: [id])
+
+  equipoId      Int
+  equipo        Equipo     @relation(fields: [equipoId], references: [id])
+
+  cantidad      Int
+}

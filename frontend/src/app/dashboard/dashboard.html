@@ -1,0 +1,128 @@
+<app-navbar></app-navbar>
+
+<div class="container-fluid">
+
+  <div class="row">
+
+    <div class="col-2">
+
+      <app-sidebar></app-sidebar>
+
+    </div>
+
+    <div class="col-10">
+
+      <h2 class="mt-3">
+        Bienvenido al Sistema
+      </h2>
+
+      <div class="row mt-4">
+
+        <div class="col-md-3">
+
+          <div class="card text-center shadow-sm">
+
+            <div class="card-body">
+
+              <h5>Usuarios</h5>
+
+              <h2>{{ resumen.totalUsuarios }}</h2>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+          <div class="card text-center shadow-sm">
+
+            <div class="card-body">
+
+              <h5>Equipos</h5>
+
+              <h2>{{ resumen.totalEquipos }}</h2>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+          <div class="card text-center shadow-sm">
+
+            <div class="card-body">
+
+              <h5>Categorías</h5>
+
+              <h2>{{ resumen.totalCategorias }}</h2>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+          <div class="card text-center shadow-sm">
+
+            <div class="card-body">
+
+              <h5>Préstamos</h5>
+
+              <h2>{{ resumen.totalPrestamos }}</h2>
+
+            </div>
+
+          </div>
+
+        </div>
+        <div class="card mt-4">
+
+  <div class="card-header">
+    Últimos préstamos
+  </div>
+
+  <table class="table mb-0">
+
+    <thead>
+
+      <tr>
+        <th>ID</th>
+        <th>Usuario</th>
+        <th>Fecha</th>
+        <th>Estado</th>
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let p of resumen.ultimosPrestamos">
+
+        <td>{{ p.id }}</td>
+        <td>{{ p.usuario.nombre }}</td>
+        <td>{{ p.fechaPrestamo | date:'short' }}</td>
+        <td>{{ p.estado }}</td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
+
+      </div>
+
+      
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,152 @@
+<div class="container mt-4">
+
+  <h2 class="mb-4">
+    Gestión de Préstamos
+  </h2>
+
+  <div class="card mb-4">
+
+    <div class="card-header">
+      Nuevo préstamo
+    </div>
+
+    <div class="card-body">
+
+      <form [formGroup]="form" (ngSubmit)="guardar()">
+
+        <div class="row">
+
+          <div class="col-md-4 mb-3">
+
+            <label>Usuario</label>
+
+            <select
+              class="form-select"
+              formControlName="usuarioId">
+
+              <option [ngValue]="null">
+                Seleccione...
+              </option>
+
+              <option
+                *ngFor="let usuario of usuarios"
+                [ngValue]="usuario.id">
+
+                {{ usuario.nombre }} {{ usuario.apellido }}
+
+              </option>
+
+            </select>
+
+          </div>
+
+          <div class="col-md-4 mb-3">
+
+            <label>Equipo</label>
+
+            <select
+              class="form-select"
+              formControlName="equipoId">
+
+              <option [ngValue]="null">
+                Seleccione...
+              </option>
+
+              <option
+                *ngFor="let equipo of equipos"
+                [ngValue]="equipo.id">
+
+                {{ equipo.nombre }}
+
+              </option>
+
+            </select>
+
+          </div>
+
+          <div class="col-md-4 mb-3">
+
+            <label>Cantidad</label>
+
+            <input
+              type="number"
+              class="form-control"
+              formControlName="cantidad">
+
+          </div>
+
+        </div>
+
+        <button
+          class="btn btn-success"
+          type="submit">
+
+          Registrar préstamo
+
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+
+      <tr>
+
+        <th>ID</th>
+        <th>Usuario</th>
+        <th>Estado</th>
+        <th>Fecha</th>
+        <th>Acciones</th>
+
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let prestamo of prestamos">
+
+        <td>{{ prestamo.id }}</td>
+
+        <td>
+          {{ prestamo.usuario.nombre }}
+          {{ prestamo.usuario.apellido }}
+        </td>
+
+        <td>{{ prestamo.estado }}</td>
+
+        <td>{{ prestamo.fechaPrestamo | date:'short' }}</td>
+
+        <td>
+
+          <button
+            class="btn btn-primary btn-sm me-2"
+            (click)="devolver(prestamo.id)"
+            [disabled]="prestamo.estado === 'DEVUELTO'">
+
+            Devolver
+
+          </button>
+
+          <button
+            class="btn btn-danger btn-sm"
+            (click)="eliminar(prestamo.id)">
+
+            Eliminar
+
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

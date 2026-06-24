@@ -1,0 +1,157 @@
+<div class="container mt-4">
+
+  <h2 class="mb-4">Gestión de Equipos</h2>
+
+  <div class="card mb-4">
+    <div class="card-header">
+      {{ editando ? 'Editar Equipo' : 'Nuevo Equipo' }}
+    </div>
+
+    <div class="card-body">
+
+      <form [formGroup]="form" (ngSubmit)="guardar()">
+
+        <div class="row">
+
+          <div class="col-md-6 mb-3">
+            <label>Nombre</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="nombre">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Marca</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="marca">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Serial</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="serial">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Categoría</label>
+            <select
+              class="form-select"
+              formControlName="categoriaId">
+
+              <option value="">Seleccione una categoría</option>
+
+              <option
+                *ngFor="let categoria of categorias"
+                [value]="categoria.id">
+
+                {{ categoria.nombre }}
+
+              </option>
+
+            </select>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Cantidad</label>
+            <input
+              type="number"
+              class="form-control"
+              formControlName="cantidad">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Disponibles</label>
+            <input
+              type="number"
+              class="form-control"
+              formControlName="disponibles">
+          </div>
+
+          <div class="col-12 mb-3">
+            <label>Descripción</label>
+            <textarea
+              class="form-control"
+              rows="3"
+              formControlName="descripcion">
+            </textarea>
+          </div>
+
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-success me-2">
+
+          {{ editando ? 'Actualizar' : 'Guardar' }}
+
+        </button>
+
+        <button
+          *ngIf="editando"
+          type="button"
+          class="btn btn-secondary"
+          (click)="cancelar()">
+
+          Cancelar
+
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Marca</th>
+        <th>Cantidad</th>
+        <th>Disponibles</th>
+        <th>Acciones</th>
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let equipo of equipos">
+
+        <td>{{ equipo.id }}</td>
+        <td>{{ equipo.nombre }}</td>
+        <td>{{ equipo.marca }}</td>
+        <td>{{ equipo.cantidad }}</td>
+        <td>{{ equipo.disponibles }}</td>
+
+        <td>
+
+          <button
+            class="btn btn-warning btn-sm me-2"
+            (click)="editar(equipo)">
+            Editar
+          </button>
+
+          <button
+            class="btn btn-danger btn-sm"
+            (click)="eliminar(equipo.id)">
+            Eliminar
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
